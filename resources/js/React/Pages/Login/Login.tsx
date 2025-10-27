@@ -28,7 +28,7 @@ export default function Login() {
             return;
         }
 
-        location.reload();
+        window.location.href = '/products';
     };
 
     const changeEmailHandler = (event: React.ChangeEvent<HTMLInputElement>) => {

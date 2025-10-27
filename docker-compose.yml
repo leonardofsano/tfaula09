@@ -24,7 +24,7 @@ services:
       context: .
       dockerfile: docker/node24-vite-compiler/Dockerfile
     volumes:
-      - public-project-volume:/app/public
+      - ./public:/app/public
       - ./resources:/app/resources
       - nodemodules-project-volume:/app/node_modules
     restart: unless-stopped
@@ -83,6 +83,7 @@ services:
       - ./public:/var/www/public
     depends_on:
       - nodeweb-container
+      - nodevitecompiler-container
     networks:
       - app-network
 

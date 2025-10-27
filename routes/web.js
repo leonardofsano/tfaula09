@@ -14,6 +14,10 @@ export default (function () {
 
     const router = Router();
 
+    router.get('/login', (req, res) => {
+        res.render('login');
+    });
+
     router.get('/users', JwtVerifyViewMiddleware, UserViewController);
 
     router.get('/products', JwtVerifyViewMiddleware, ViewProductController);
